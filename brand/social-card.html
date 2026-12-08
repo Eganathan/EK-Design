@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<!-- 1200x630 share card for every eknath.dev site. Parameters: ?site=&title=&text=
+     Render: Chrome --headless=new --window-size=1200,630 --screenshot=out.png "file://.../social-card.html?site=Projects&title=...&text=..."
+     Icons and fonts come from this folder's sibling site-theme directory. -->
+<style>
+@font-face{font-family:M;src:url("../site-theme/fonts/manrope-latin.woff2");font-weight:200 800}
+@font-face{font-family:D;src:url("../site-theme/fonts/dmsans-latin.woff2");font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:radial-gradient(900px 500px at 85% 0%,#1f3a8a55,transparent),radial-gradient(700px 500px at 0% 100%,#a3e63518,transparent),#0d1422;color:#edf2fa;font-family:D;padding:72px 84px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;gap:18px;font:700 34px M}.top img{width:64px;height:64px}.top b span{color:#9db8ff}
+.site{font:600 26px M;letter-spacing:.14em;text-transform:uppercase;color:#9db8ff;margin-bottom:18px}
+h1{font:800 88px/1.04 M;letter-spacing:-.04em;max-width:980px}
+p{font-size:34px;line-height:1.4;color:#a5b2c7;margin-top:22px;max-width:860px}
+.foot{font-size:24px;color:#a5b2c7}.foot b{color:#edf2fa;font-weight:600}
+</style>
+<div class="top"><img src="../site-theme/icons/favicon.svg" alt=""><b>eknath<span>.</span>dev</b></div>
+<div><div class="site" id="site"></div><h1 id="title"></h1><p id="text"></p></div>
+<div class="foot"><b>Eganathan R (Eknath)</b> · Software engineer at Zoho</div>
+<script>const q=new URLSearchParams(location.search);for(const k of['site','title','text'])document.getElementById(k).textContent=q.get(k)||'';</script>
