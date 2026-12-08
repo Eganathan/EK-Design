@@ -1,0 +1,2 @@
+{{- /* An address that changes when the file does. Argument: dict "url" (served path) "file" (source path). */ -}}
+{{- return printf "%s?v=%s" (.url | relURL) (md5 (readFile .file) | truncate 8 "") -}}

@@ -1,6 +1,8 @@
 # EK Design
 
-The shared look of the eknath.dev sites, and the future source of design.eknath.dev.
+The shared look of the eknath.dev sites, and the source of [design.eknath.dev](https://design.eknath.dev/).
+
+The site reads the files below where they are, so what it shows is what the sites use. Preview it with `hugo server --port 1320`.
 
 | Folder | Holds |
 | --- | --- |

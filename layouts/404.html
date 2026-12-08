@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ replace (partial "shared.html" "ek-404.html") `href="https://eknath.dev/">Design home` (printf `href="%s">Design home` ("/" | relURL)) | safeHTML }}
+<script src="{{ partial "asset.html" (dict "url" "theme/ek-404.js" "file" "site-theme/ek-404.js") }}" defer></script>
+{{ end }}

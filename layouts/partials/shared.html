@@ -1,0 +1,9 @@
+{{- /* One shared fragment from site-theme/, with its @@placeholders@@ filled for this site. Argument: file name. */ -}}
+{{- $profile := readFile "brand/profile.json" | transform.Unmarshal -}}
+{{- $values := dict "main-id" "main" "extra-nav" "" "title" site.Title "year" (now.Format "2006") "feed-url" "https://md.eknath.dev/index.xml"
+      "source-url" "https://github.com/Eganathan/EK-Design" "home-url" "https://eknath.dev/" "blog-url" "https://md.eknath.dev/"
+      "projects-url" "https://projects.eknath.dev/" "quickref-url" "https://qref.eknath.dev/" "tools-url" "https://tools.eknath.dev/"
+      "home-current" "" "blog-current" "" "projects-current" "" "quickref-current" "" "tools-current" "" "home-title" site.Title "elsewhere" "" -}}
+{{- $html := readFile (printf "site-theme/%s" .) -}}
+{{- range $k, $v := $values }}{{ $html = replace $html (printf "@@%s@@" $k) $v }}{{ end -}}
+{{- return $html -}}

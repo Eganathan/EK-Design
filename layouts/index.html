@@ -1,0 +1,9 @@
+{{ define "main" }}
+<header class="ds-hero"><p class="eyebrow">eknath.dev</p><h1>Design</h1><p class="hero-description">{{ site.Params.description }} Change a file here once and every site gets it.</p></header>
+<ul class="ds-cards">
+  <li><a href="{{ "foundations/" | relURL }}"><strong>Foundations</strong><span>Colours, type, spacing and corners</span></a></li>
+  <li><a href="{{ "web/" | relURL }}"><strong>Web components</strong><span>{{ len (where site.RegularPages "Section" "web") }} pieces, live, with their code</span></a></li>
+  <li><a href="{{ "brand/" | relURL }}"><strong>Brand</strong><span>Name, icons, fonts and the share card</span></a></li>
+  <li><a href="{{ "agents/" | relURL }}"><strong>For agents</strong><span>One text file to build pages that match</span></a></li>
+</ul>
+{{ end }}

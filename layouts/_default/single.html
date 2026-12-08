@@ -1,0 +1,4 @@
+{{ define "main" }}
+<header class="ds-head"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
+<div class="ds-body">{{ .Content }}</div>
+{{ end }}

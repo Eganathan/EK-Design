@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }} · eknath.dev</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme-preference.js" "file" "site-theme/ek-theme-preference.js") }}"></script>
+  {{- range slice "ek-tokens" "ek-theme" }}
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" (printf "theme/css/%s.css" .) "file" (printf "site-theme/%s.css" .)) }}">
+  {{- end }}
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "site.css" "file" "static/site.css") }}">
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-header.css" "file" "site-theme/ek-header.css") }}">
+  <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme.js" "file" "site-theme/ek-theme.js") }}" defer></script>
+  <script src="{{ partial "asset.html" (dict "url" "theme/ek-feedback.js" "file" "site-theme/ek-feedback.js") }}" defer></script>
+</head>
+<body>
+  {{ partial "shared.html" "header.html" | safeHTML }}
+  <main id="main" class="shell">
+    {{- $page := . }}
+    {{- $items := slice }}
+    {{- range slice (dict "title" "Foundations" "url" "/foundations/") (dict "title" "Web components" "url" "/web/") (dict "title" "Brand" "url" "/brand/") (dict "title" "For agents" "url" "/agents/") }}
+      {{- $items = $items | append (dict "title" .title "href" (.url | relURL) "current" (hasPrefix $page.RelPermalink .url)) }}
+    {{- end }}
+    {{ partial "ek-subnav.html" (dict "label" "Design" "items" ($items | append (dict "title" "Source" "href" "https://github.com/Eganathan/EK-Design" "external" true))) }}
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "shared.html" "footer.html" | safeHTML }}
+</body>
+</html>

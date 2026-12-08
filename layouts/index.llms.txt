@@ -1,0 +1,28 @@
+# {{ site.Title }} (design.eknath.dev)
+
+> {{ site.Params.description }}
+
+Rules for building a page that matches:
+
+- Use the CSS variables below for every colour and size. Do not write hex values.
+- Use the shared classes below. Do not make a new button, field or menu.
+- Dark is the default theme; light comes from the same variable names.
+- Plain words in labels. A button says what it does.
+
+## Tokens (site-theme/ek-tokens.css)
+
+{{ readFile "site-theme/ek-tokens.css" | replaceRE `(?m)^@font-face.*\n` "" }}
+
+## Web components
+{{- range (where site.RegularPages "Section" "web").ByWeight }}
+
+### {{ .Title }}
+
+{{ .Description }} ({{ .Permalink }}, source: site-theme/{{ .Params.file }})
+{{- with .Params.example }}
+
+```html
+{{ trim . "\n " }}
+```
+{{- end }}
+{{- end }}

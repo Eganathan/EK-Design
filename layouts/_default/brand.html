@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $p := readFile "brand/profile.json" | transform.Unmarshal }}
+<header class="ds-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+<div class="ds-body">
+  <h2>Name and words</h2>
+  <div class="ds-scroll"><table class="ds-table"><tbody>
+    <tr><th>Name</th><td>{{ $p.name }} ({{ $p.nickname }})</td></tr>
+    <tr><th>Role</th><td>{{ $p.role }}</td></tr>
+    <tr><th>Tagline</th><td>{{ $p.tagline }}</td></tr>
+    <tr><th>Short bio</th><td>{{ $p.shortBio }}</td></tr>
+  </tbody></table></div>
+  <h2>Icons</h2>
+  <p class="ds-icons">{{ range slice "favicon.svg" "favicon-192x192.png" "apple-touch-icon.png" "favicon-32x32.png" "favicon-16x16.png" }}<a href="{{ . | relURL }}" download><img src="{{ . | relURL }}" alt="{{ . }}" width="64" height="64"><span>{{ . }}</span></a>{{ end }}</p>
+  <h2>Share card</h2>
+  <p>The 1200 × 630 picture shown when a page is shared. It takes a site name, a title and a line of text.</p>
+  <div class="ds-card-frame"><iframe src="{{ "brand/social-card.html" | relURL }}?site=Design&title=Build%20what%20helps&text=The%20shared%20look%20of%20the%20eknath.dev%20sites" title="Share card example" loading="lazy"></iframe></div>
+  {{ .Content }}
+</div>
+{{ end }}

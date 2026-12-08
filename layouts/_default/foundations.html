@@ -1,0 +1,37 @@
+{{ define "main" }}
+<header class="ds-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+{{- $css := readFile "site-theme/ek-tokens.css" }}
+{{- $parts := split $css ":root[data-theme=dark]" }}
+{{- $light := index $parts 0 }}
+{{- $dark := index (split (index $parts 1) "}") 0 }}
+{{- $value := dict }}
+{{- range findRE `--ek-[a-z0-9-]+:\s*[^;]+;` $dark }}{{ $p := split (strings.TrimSuffix ";" .) ":" }}{{ $value = merge $value (dict (index $p 0) (trim (index $p 1) " ")) }}{{ end }}
+<div class="ds-body">
+  <h2>Colours</h2>
+  <p>Use the name, never the value: each one changes with the light and dark theme. Press a name to copy it.</p>
+  <div class="ds-scroll"><table class="ds-table"><thead><tr><th>Name</th><th>Light</th><th>Dark</th></tr></thead><tbody>
+  {{- range findRE `--ek-[a-z0-9-]+:\s*#[0-9a-fA-F]{3,8};` $light }}
+    {{- $p := split (strings.TrimSuffix ";" .) ":" }}{{ $name := index $p 0 }}{{ $hex := trim (index $p 1) " " }}
+    <tr><td><button type="button" class="ek-btn ek-btn-sm ek-btn-quiet" data-ek-copy="var({{ $name }})" data-ek-done="Name copied"><code>{{ $name }}</code></button></td>
+      <td><span class="ds-chip" style="{{ printf "background:%s" $hex | safeCSS }}"></span><code>{{ $hex }}</code></td>
+      {{- $d := index $value $name | default $hex }}
+      <td><span class="ds-chip" style="{{ printf "background:%s" $d | safeCSS }}"></span><code>{{ $d }}</code></td></tr>
+  {{- end }}
+  </tbody></table></div>
+  <h2>Type</h2>
+  <p>Manrope for headings, DM Sans for text. Sizes shrink a little on phones.</p>
+  {{- range findRE `--ek-fs-[a-z0-9-]+:\s*[^;]+;` $light }}
+    {{- $p := split (strings.TrimSuffix ";" .) ":" }}{{ $name := index $p 0 }}
+    <div class="ds-type"><span style="{{ printf "font-size:var(%s)" $name | safeCSS }}">Build what helps</span><code>{{ $name }}</code><small>{{ trim (index $p 1) " " }}</small></div>
+  {{- end }}
+  <h2>Shape and width</h2>
+  <div class="ds-scroll"><table class="ds-table"><thead><tr><th>Name</th><th>Value</th><th>Used for</th></tr></thead><tbody>
+    {{- range slice (slice "--ek-shell" "the page width") (slice "--ek-radius-card" "card corners") (slice "--ek-lh-body" "line height of text") (slice "--ek-lh-prose" "line height of long reading") }}
+    {{- $name := index . 0 }}{{ $found := index (findRE (printf `%s:\s*[^;]+;` $name) $light) 0 }}
+    <tr><td><code>{{ $name }}</code></td><td><code>{{ trim (strings.TrimSuffix ";" (index (split $found ":") 1)) " " }}</code></td><td>{{ index . 1 }}</td></tr>
+    {{- end }}
+  </tbody></table></div>
+  <p>Buttons are pills; cards use the card corner.</p>
+  {{ .Content }}
+</div>
+{{ end }}

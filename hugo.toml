@@ -1,0 +1,64 @@
+baseURL = "https://design.eknath.dev/"
+title = "Design"
+languageCode = "en"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "The shared look of the eknath.dev sites: colours, type and the components every site is built from."
+
+[outputs]
+  home = ["HTML", "llms"]
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# The shared files are used where they are: nothing here is a copy.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+[[module.mounts]]
+  source = "layouts"
+  target = "layouts"
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "site-theme"
+  target = "static/theme"
+[[module.mounts]]
+  source = "site-theme/fonts"
+  target = "static/theme/fonts"
+[[module.mounts]]
+  source = "site-theme/icons"
+  target = "static"
+[[module.mounts]]
+  source = "brand/social-card.html"
+  target = "static/brand/social-card.html"
+[[module.mounts]]
+  source = "site-theme/fonts"
+  target = "static/site-theme/fonts"
+[[module.mounts]]
+  source = "site-theme/icons"
+  target = "static/site-theme/icons"
+[[module.mounts]]
+  source = "site-theme/ek-subnav.html"
+  target = "layouts/partials/ek-subnav.html"
+[[module.mounts]]
+  source = "site-theme/ek-area-switch.html"
+  target = "layouts/partials/ek-area-switch.html"
+[[module.mounts]]
+  source = "site-theme/ek-tokens.css"
+  target = "static/theme/css/ek-tokens.css"
+[[module.mounts]]
+  source = "site-theme/ek-theme.css"
+  target = "static/theme/css/ek-theme.css"
+[[module.mounts]]
+  source = "site-theme/ek-header.css"
+  target = "static/theme/css/ek-header.css"
+[[module.mounts]]
+  source = "site-theme/ek-library.css"
+  target = "static/theme/css/ek-library.css"

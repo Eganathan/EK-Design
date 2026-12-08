@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="ds-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+{{ range .Pages.ByWeight }}
+<section class="ds-item">
+  <div class="ds-item-head"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><a class="ek-btn ek-btn-sm" href="{{ .RelPermalink }}">Code</a></div>
+  <p>{{ .Description }}</p>
+  {{ with .Params.example }}<div class="ds-demo">{{ . | safeHTML }}</div>{{ end }}
+</section>
+{{ end }}
+{{ end }}
