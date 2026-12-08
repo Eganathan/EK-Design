@@ -28,4 +28,4 @@ example: |
 
 **Keyboard and screen readers:** a `<button>` works with Enter and Space and shows a focus ring. An icon-only button needs an `aria-label`. All sizes are at least 30 px tall.
 
-**Known gap:** the small colour and movement transitions are not switched off for people who ask for reduced motion.
+**Motion:** the small colour and movement transitions are switched off for people who ask for reduced motion.

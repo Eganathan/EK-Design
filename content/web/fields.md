@@ -18,4 +18,4 @@ example: |
 
 **Keyboard and screen readers:** tie each label to its field with `for` and `id`. The hint is shown only while the field has focus, so link it with `aria-describedby` to have it read out too.
 
-**Known gap:** the resting border is faint (well under 3 to 1 against the background), so a field can be hard to find for people with low vision. See the contrast table in [Foundations](/foundations/).
+**The edge** uses `--ek-field-border`, which stands out 3 to 1 or more so a field can be found with low vision. Use it for any box someone types in.
