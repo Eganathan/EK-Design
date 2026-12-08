@@ -1,21 +1,27 @@
 ---
-title: "Search box"
-description: "Filters a list as you type. Pressing / jumps to it."
+title: "Search and filter"
+description: "One search in every header for all the sites, and a filter box for the list on the page."
 weight: 4
-file: ek-theme.css
+file: ek-search.js
 css: '\.search-box'
 example: |
   <label class="search-box">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-    <input type="search" aria-label="Search the tools" placeholder="Search the tools…" autocomplete="off">
-    <kbd>/</kbd>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8Z"/></svg>
+    <input type="search" aria-label="Filter tools" placeholder="Filter these tools…" autocomplete="off">
   </label>
 ---
 
-**Use it** above a list long enough to hunt through, such as tools, cheatsheets or projects.
+There are two, and they never look or behave the same way.
 
-**Do not use it** for a short list that fits on one screen.
+| | Site search | Filter box |
+|---|---|---|
+| Where | The header of every page | Above one list |
+| Finds | Pages on all the sites | Items in that list |
+| Looks like | A magnifier, "Search" | A funnel, "Filter…" |
+| Keys | `/` or ⌘K / Ctrl+K | None |
 
-**How to wire it:** put `data-search` on the input and the shared script makes `/` jump to it. The filtering itself is the page's own code. The search box on [all web components](/web/) is a working one.
+**Site search comes with the header.** Do not add another search to a page. Each site publishes `/search.json` (built from `hugo/home.search.json`), and `site-theme/ek-search.js` reads them all. Matching is Fuse.js, the engine PaperMod uses.
 
-**Keyboard and screen readers:** the input needs an `aria-label` that says what is searched. Say how many results are left in a status region.
+**Use a filter box** above a list long enough to hunt through. **Do not use it** for a short list that fits on one screen. The box on [all web components](/web/) is a working one.
+
+**Keyboard and screen readers:** in site search, arrows move through results, Enter opens one, Esc closes, and the number found is announced. A filter box needs an `aria-label` that says what is filtered, and a status region saying how many items are left.

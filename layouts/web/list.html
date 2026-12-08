@@ -1,7 +1,7 @@
 {{ define "main" }}
 <header class="ds-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
 <div class="ds-find">
-  <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input data-search type="search" aria-label="Search the components" placeholder="Search components…" autocomplete="off"><kbd>/</kbd></label>
+  <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8Z"/></svg><input data-search type="search" aria-label="Filter the components" placeholder="Filter components…" autocomplete="off"></label>
   <p class="ds-count" role="status"></p>
 </div>
 {{ range .Pages.ByWeight }}

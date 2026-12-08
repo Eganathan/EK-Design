@@ -77,3 +77,6 @@ The slim row of text links under the main header, taken from the Blog's menu (mu
 
 The article sites are static: articles and reference only. Interactive pieces (forms, charts, checklists, a guided journey, reports) live on the tools site, tools.eknath.dev (`sites/tools`, its own repo), which uses this shared theme.
 
+## Site search
+
+The header carries one search for all the sites (`ek-search.js`, opened with `/` or Ctrl/Cmd+K). Every Hugo site publishes `/search.json` from `hugo/home.search.json`. `ek-fuse.js` is Fuse.js (Apache 2.0), copied from PaperMod; copy it again after a PaperMod update. Boxes above a list are filters, not search: funnel icon, "Filter…".

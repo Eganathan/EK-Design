@@ -1,6 +1,6 @@
 ---
 title: "Header"
-description: "The top bar of every site, with the theme switch."
+description: "The top bar of every site, with site search and the theme switch."
 weight: 13
 file: header.html
 ---

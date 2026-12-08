@@ -7,7 +7,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   description = "The shared look of the eknath.dev sites: colours, type and the components every site is built from."
 
 [outputs]
-  home = ["HTML", "llms"]
+  home = ["HTML", "llms", "SEARCH"]
 [outputFormats.preview]
   mediaType = "text/html"
   baseName = "preview"
@@ -66,3 +66,16 @@ disableKinds = ["taxonomy", "term", "RSS"]
 [[module.mounts]]
   source = "site-theme/ek-library.css"
   target = "static/theme/css/ek-library.css"
+
+[outputFormats.SEARCH]
+  mediaType = "application/json"
+  baseName = "search"
+  isPlainText = true
+  notAlternative = true
+
+# The header search reads /search.json from every site; this lets the local previews read each other.
+[server]
+  [[server.headers]]
+    for = "/search.json"
+    [server.headers.values]
+      Access-Control-Allow-Origin = "*"
