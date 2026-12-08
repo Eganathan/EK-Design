@@ -2,7 +2,7 @@
 title: "Buttons"
 description: "One button with a few variants. Use it for every action."
 weight: 1
-file: ek-theme.css
+file: ek-components.css
 css: '\.ek-btn|\.ek-btns'
 example: |
   <p class="ek-btns">

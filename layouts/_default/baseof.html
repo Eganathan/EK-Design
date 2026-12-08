@@ -8,9 +8,10 @@
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme-preference.js" "file" "site-theme/ek-theme-preference.js") }}"></script>
-  {{- range slice "ek-tokens" "ek-theme" }}
-  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" (printf "theme/css/%s.css" .) "file" (printf "site-theme/%s.css" .)) }}">
-  {{- end }}
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-tokens.css" "file" "site-theme/ek-tokens.css") }}">
+  {{- /* The theme with the component kit put in at its marker, as the sync does for the other sites. */ -}}
+  {{- $theme := replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css") }}
+  <link rel="stylesheet" href="{{ (resources.FromString "theme/css/theme.css" $theme | fingerprint "md5").RelPermalink }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "site.css" "file" "static/site.css") }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-header.css" "file" "site-theme/ek-header.css") }}">
   <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme.js" "file" "site-theme/ek-theme.js") }}" defer></script>

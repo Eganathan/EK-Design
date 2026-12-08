@@ -2,7 +2,7 @@
 title: "Fields"
 description: "Text inputs, lists, tick boxes and a fold for rare options."
 weight: 3
-file: ek-theme.css
+file: ek-components.css
 css: '\.ek-field|\.ek-input|\.ek-select|\.ek-textarea|\.ek-hint|\.ek-choice|\.ek-more'
 example: |
   <div class="ek-field"><label for="d-name">Name</label><input class="ek-input" id="d-name" placeholder="For example Aliasly"><p class="ek-hint">The hint shows while the field has focus.</p></div>

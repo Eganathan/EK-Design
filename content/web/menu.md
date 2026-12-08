@@ -2,7 +2,7 @@
 title: "Menu"
 description: "A button that opens a short list of actions, with no script."
 weight: 2
-file: ek-theme.css
+file: ek-components.css
 css: '\.ek-menu|\.ek-caret'
 example: |
   <details class="ek-menu">
