@@ -24,4 +24,4 @@ There are two, and they never look or behave the same way.
 
 **Use a filter box** above a list long enough to hunt through. **Do not use it** for a short list that fits on one screen. The box on [all web components](/web/) is a working one.
 
-**Keyboard and screen readers:** in site search, arrows move through results, Enter opens one, Esc closes, and the number found is announced. A filter box needs an `aria-label` that says what is filtered, and a status region saying how many items are left.
+**Keyboard and screen readers:** in site search, each result is labelled with the site it is from; arrows move through results, Enter opens one, Esc closes, and the number found is announced. A filter box needs an `aria-label` that says what is filtered, and a status region saying how many items are left.
