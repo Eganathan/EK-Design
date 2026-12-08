@@ -25,3 +25,7 @@ There are two, and they never look or behave the same way.
 **Use a filter box** above a list long enough to hunt through. **Do not use it** for a short list that fits on one screen. The box on [all web components](/web/) is a working one.
 
 **Keyboard and screen readers:** in site search, each result is labelled with the site it is from; arrows move through results, Enter opens one, Esc closes, and the number found is announced. A filter box needs an `aria-label` that says what is filtered, and a status region saying how many items are left.
+
+## Related links
+
+Under an article, up to four pages from the other sites that share its subject, labelled the same way as search results. They come with the header script; no page adds them by hand. To connect two pages, give them a common tag.
