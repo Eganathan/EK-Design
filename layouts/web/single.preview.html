@@ -1,0 +1,25 @@
+<!doctype html>
+{{- /* One component on its own, for the phone view: a frame that is really 375 px wide, so the phone rules apply. */ -}}
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ .Title }} on a phone</title>
+  <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme-preference.js" "file" "site-theme/ek-theme-preference.js") }}"></script>
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-tokens.css" "file" "site-theme/ek-tokens.css") }}">
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-library.css" "file" "site-theme/ek-library.css") }}">
+  {{- $theme := replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css") }}
+  <link rel="stylesheet" href="{{ (resources.FromString "theme/css/theme.css" $theme | fingerprint "md5").RelPermalink }}">
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "site.css" "file" "static/site.css") }}">
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-header.css" "file" "site-theme/ek-header.css") }}">
+  <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme.js" "file" "site-theme/ek-theme.js") }}" defer></script>
+  <script src="{{ partial "asset.html" (dict "url" "theme/ek-feedback.js" "file" "site-theme/ek-feedback.js") }}" defer></script>
+</head>
+<body class="ds-preview">
+  {{- if eq .File.ContentBaseName "header" }}{{ partial "shared.html" "header.html" | safeHTML }}
+  {{- else if eq .File.ContentBaseName "footer" }}{{ partial "shared.html" "footer.html" | safeHTML }}
+  {{- else if eq .File.ContentBaseName "menu" }}<div class="ds-preview-pad ds-preview-menu">{{ replace .Params.example `<details class="ek-menu">` `<details class="ek-menu" open>` | safeHTML }}</div>
+  {{- else }}<div class="ds-preview-pad">{{ .Params.example | safeHTML }}</div>{{ end }}
+</body>
+</html>

@@ -8,6 +8,10 @@ disableKinds = ["taxonomy", "term", "RSS"]
 
 [outputs]
   home = ["HTML", "llms"]
+[outputFormats.preview]
+  mediaType = "text/html"
+  baseName = "preview"
+  notAlternative = true
 [outputFormats.llms]
   mediaType = "text/plain"
   baseName = "llms"

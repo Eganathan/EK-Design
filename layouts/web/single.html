@@ -4,6 +4,16 @@
 <div class="ds-body">
   {{ with .Params.example }}<div class="ds-demo">{{ . | safeHTML }}</div>{{ end }}
   {{ .Content }}
+  {{ if ne .File.ContentBaseName "not-found" }}<h2>On a phone</h2>
+  <div class="ds-phone"><iframe src="{{ (.OutputFormats.Get "preview").RelPermalink }}" title="{{ .Title }} at phone width" loading="lazy"></iframe></div>
+  <script>
+    // As tall as what is inside it. The frame is on this site, so its height can simply be read.
+    document.querySelectorAll('.ds-phone iframe').forEach(frame => {
+      const fit = () => { const body = frame.contentDocument?.body; if (body) frame.style.height = `${Math.min(Math.max(body.scrollHeight + 2, 90), 640)}px`; };
+      frame.addEventListener('load', () => { fit(); new ResizeObserver(fit).observe(frame.contentDocument.body); });
+      fit();
+    });
+  </script>{{ end }}
   {{ with .Params.example }}<h2>Markup</h2><div class="ds-code"><button type="button" class="ek-btn ek-btn-sm" data-ek-copy="#ds-html" data-ek-done="Markup copied">Copy</button><pre><code id="ds-html">{{ trim . "\n " }}</code></pre></div>{{ end }}
   {{ with .Params.css }}<h2>Styles</h2><p>These are the live rules from <code>site-theme/{{ $.Params.file }}</code>. Phone adjustments sit in that file’s <code>@media</code> blocks.</p><div class="ds-code"><pre><code>{{ partial "css-of.html" . }}</code></pre></div>{{ end }}
   <h2>Change it</h2>

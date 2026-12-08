@@ -1,7 +1,7 @@
 ---
 title: "Area switch"
 description: "Peer areas of one site, with an optional back button."
-weight: 5
+weight: 10
 file: ek-theme.css
 css: '\.ek-areabar|\.ek-back|\.ek-areas|\.ek-area'
 example: |
@@ -14,4 +14,10 @@ example: |
   </div>
 ---
 
-In Hugo use the `ek-area-switch.html` partial instead of writing the markup.
+**Use it** when a site has two or three peer areas, such as Cheatsheets and Skills.
+
+**Do not use it** for actions, for filters, or for more areas than fit on one line of a phone.
+
+**How to build it:** in Hugo use the `ek-area-switch.html` partial instead of writing the markup.
+
+**Keyboard and screen readers:** the areas are ordinary links with a focus ring, and the current one carries `aria-current="page"`. The back button needs an `aria-label` saying where it goes.

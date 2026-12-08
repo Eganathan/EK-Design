@@ -32,6 +32,24 @@
     {{- end }}
   </tbody></table></div>
   <p>Buttons are pills; cards use the card corner.</p>
+  <h2>Contrast</h2>
+  <p>Worked out from the colours above each time the site is built. Text needs 4.5 to 1; the edge of a control needs 3 to 1. A figure marked ✕ falls short.</p>
+  <div class="ds-scroll"><table class="ds-table"><thead><tr><th>Colour</th><th>Theme</th><th>On bg</th><th>On panel</th><th>On soft</th></tr></thead><tbody>
+  {{- $lightMap := dict }}
+  {{- range findRE `--ek-[a-z0-9-]+:\s*#[0-9a-fA-F]{6};` $light }}{{ $p := split (strings.TrimSuffix ";" .) ":" }}{{ $lightMap = merge $lightMap (dict (index $p 0) (trim (index $p 1) " ")) }}{{ end }}
+  {{- $darkMap := merge $lightMap $value }}
+  {{- range slice "--ek-text" "--ek-muted" "--ek-accent" "--ek-ok" "--ek-warn" "--ek-danger" "--ek-border" }}
+    {{- $name := . }}{{ $need := cond (eq . "--ek-border") 3.0 4.5 }}
+    {{- range slice (dict "theme" "Light" "map" $lightMap) (dict "theme" "Dark" "map" $darkMap) }}
+      {{- $map := .map }}
+      <tr><td><code>{{ $name }}</code></td><td>{{ .theme }}</td>
+      {{- range slice "--ek-bg" "--ek-panel" "--ek-soft" }}
+        {{- $ratio := partial "contrast.html" (slice (index $map $name) (index $map .)) }}
+        <td{{ if lt $ratio $need }} class="ds-low"{{ end }}>{{ printf "%.1f" $ratio }}{{ if lt $ratio $need }} ✕{{ end }}</td>
+      {{- end }}</tr>
+    {{- end }}
+  {{- end }}
+  </tbody></table></div>
   {{ .Content }}
 </div>
 {{ end }}

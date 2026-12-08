@@ -1,7 +1,7 @@
 ---
 title: "Live tool in an article"
 description: "A working tool from Tools, framed inside a page."
-weight: 7
+weight: 12
 file: ek-theme.css
 css: '\.ek-tool'
 example: |
@@ -12,4 +12,10 @@ example: |
   </figure>
 ---
 
-In an article use the `tool` shortcode: `{{</* tool name="flow" steps="Plan -> Build -> Ship" /*/>}}`.
+**Use it** in an article when a working chart or diagram says more than a paragraph.
+
+**Do not use it** for decoration, or many times on one page: each frame loads a whole tool.
+
+**How to build it:** in an article use the shortcode: `{{</* tool name="flow" steps="Plan -> Build -> Ship" /*/>}}`.
+
+**Keyboard and screen readers:** the frame needs a `title`. Say the main point in a sentence before it or in the caption, so someone who cannot see it still gets it.

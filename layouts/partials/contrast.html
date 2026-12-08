@@ -1,0 +1,14 @@
+{{- /* The WCAG contrast ratio of two colours written as #rrggbb. Argument: slice of the two. */ -}}
+{{- $lum := slice -}}
+{{- range . -}}
+  {{- $hex := strings.TrimPrefix "#" . -}}
+  {{- $l := 0.0 -}}
+  {{- range $i, $weight := slice 0.2126 0.7152 0.0722 -}}
+    {{- $c := div (float (int (printf "0x%s" (substr $hex (mul $i 2) 2)))) 255.0 -}}
+    {{- $c = cond (le $c 0.03928) (div $c 12.92) (math.Pow (div (add $c 0.055) 1.055) 2.4) -}}
+    {{- $l = add $l (mul $weight $c) -}}
+  {{- end -}}
+  {{- $lum = $lum | append $l -}}
+{{- end -}}
+{{- $a := index $lum 0 -}}{{- $b := index $lum 1 -}}
+{{- return div (add (math.Max $a $b) 0.05) (add (math.Min $a $b) 0.05) -}}

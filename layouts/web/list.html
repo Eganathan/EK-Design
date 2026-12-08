@@ -1,10 +1,15 @@
 {{ define "main" }}
 <header class="ds-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+<div class="ds-find">
+  <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input data-search type="search" aria-label="Search the components" placeholder="Search components…" autocomplete="off"><kbd>/</kbd></label>
+  <p class="ds-count" role="status"></p>
+</div>
 {{ range .Pages.ByWeight }}
-<section class="ds-item">
+<section class="ds-item" data-find="{{ .Title }} {{ .Description }} {{ .Params.css }} {{ .Params.file }}">
   <div class="ds-item-head"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><a class="ek-btn ek-btn-sm" href="{{ .RelPermalink }}">Code</a></div>
   <p>{{ .Description }}</p>
   {{ with .Params.example }}<div class="ds-demo">{{ . | safeHTML }}</div>{{ end }}
 </section>
 {{ end }}
+<script src="{{ partial "asset.html" (dict "url" "search.js" "file" "static/search.js") }}" defer></script>
 {{ end }}

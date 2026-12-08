@@ -9,6 +9,7 @@
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme-preference.js" "file" "site-theme/ek-theme-preference.js") }}"></script>
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-tokens.css" "file" "site-theme/ek-tokens.css") }}">
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-library.css" "file" "site-theme/ek-library.css") }}">
   {{- /* The theme with the component kit put in at its marker, as the sync does for the other sites. */ -}}
   {{- $theme := replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css") }}
   <link rel="stylesheet" href="{{ (resources.FromString "theme/css/theme.css" $theme | fingerprint "md5").RelPermalink }}">

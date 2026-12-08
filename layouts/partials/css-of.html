@@ -1,3 +1,3 @@
 {{- /* The rules of the component kit and the theme that start with one of these selectors, as written there. Argument: a regex of selectors. */ -}}
-{{- $rules := findRE (printf `(?m)^(?:%s)(?:[ .:,>\[{-][^\n]*)?$` .) (print (readFile "site-theme/ek-components.css") "\n" (readFile "site-theme/ek-theme.css")) -}}
+{{- $rules := findRE (printf `(?m)^(?:%s)(?:[ .:,>\[-][^{}]*)?\{[^}]*\}` .) (print (readFile "site-theme/ek-components.css") "\n" (readFile "site-theme/ek-theme.css") "\n" (readFile "site-theme/ek-library.css")) -}}
 {{- return delimit $rules "\n" -}}
