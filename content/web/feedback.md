@@ -15,4 +15,4 @@ example: |
 
 **How to call it:** for a copy button, `data-ek-copy` is enough. From a script use `ekCopy(text)` or `ekToast("Image saved.")`. Do not write your own copy handler. Say what happened in the past tense, such as "Link copied"; a failure says what to do next.
 
-**Keyboard and screen readers:** the message is a polite status region. The region is created with the first message, so some screen readers may miss that first one. This has not been tested with a screen reader.
+**Keyboard and screen readers:** the message is a polite status region, on the page from the start so that the first message is announced too. This has not been tested with a screen reader.

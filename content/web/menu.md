@@ -1,6 +1,6 @@
 ---
 title: "Menu"
-description: "A button that opens a short list of actions, with no script."
+description: "A button that opens a short list of actions."
 weight: 2
 file: ek-components.css
 css: '\.ek-menu|\.ek-caret'
@@ -19,6 +19,8 @@ example: |
 
 **Do not use it** to pick a value in a form (use a list), or for one or two actions (show the buttons).
 
-**Keyboard and screen readers:** Enter or Space on the button opens and closes it, and Tab moves through the items. It is a plain disclosure, so do not add `role="menu"`: that tells a screen reader to expect arrow keys, which do not work here.
+**Keyboard and screen readers:** Enter or Space on the button opens and closes it, Tab moves through the items, and Escape closes it and returns to the button. A click elsewhere closes it too. It is a plain disclosure, so do not add `role="menu"`: that tells a screen reader to expect arrow keys, which do not work here.
 
-**Known gaps:** Escape and a click outside do not close it unless the page adds that. Tools adds it, and also still sets `role="menu"`. Inside a small frame the list can be cut off; Tools embeds open it in the page instead.
+**Where it comes from:** the look is in `ek-components.css`; Escape and the outside click are in `ek-theme.js`. A page without that script still opens and closes the menu from its button.
+
+**Known gap:** inside a small frame the list can be cut off; Tools embeds open it in the page instead.
