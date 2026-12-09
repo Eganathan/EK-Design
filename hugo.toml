@@ -1,3 +1,4 @@
+enableRobotsTXT = true
 baseURL = "https://design.eknath.dev/"
 title = "Design"
 languageCode = "en"
