@@ -1,0 +1,14 @@
+/* The owner's look for Hopper (https://github.com/Eganathan/hopper), added to its plain stylesheet when it is published.
+   Colours match ek-tokens.css. */
+@font-face { font-family:"DM Sans"; font-weight:400 700; font-display:swap; src:url("fonts/dmsans-latin.woff2") format("woff2") }
+@font-face { font-family:"Manrope"; font-weight:400 800; font-display:swap; src:url("fonts/manrope-latin.woff2") format("woff2") }
+:root {
+  color-scheme:light dark;
+  --bg:#f5f7fa; --panel:#fff; --text:#172033; --muted:#616a7f; --border:#dde3ec; --edge:#7e889b; --soft:#eef2f8;
+  --accent:#315efb; --fill:#315efb; --danger:#b3261e; --warn:#8a5a00;
+  --body:"DM Sans",system-ui,sans-serif; --display:Manrope,"DM Sans",sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#0d1422; --panel:#151f30; --text:#edf2fa; --muted:#a5b2c7; --border:#2c3a50; --edge:#667693; --soft:#1d2a3e; --accent:#9db8ff; --fill:#3b5cdb; --danger:#f0716f; --warn:#f5b84d }
+}
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(48rem 26rem at 80% -8rem, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%) }
