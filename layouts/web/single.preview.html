@@ -9,7 +9,7 @@
   <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme-preference.js" "file" "site-theme/ek-theme-preference.js") }}"></script>
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-tokens.css" "file" "site-theme/ek-tokens.css") }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-library.css" "file" "site-theme/ek-library.css") }}">
-  {{- $theme := replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css") }}
+  {{- $theme := replace (replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css")) "/* @@content@@ */" (readFile "site-theme/ek-content.css") }}
   <link rel="stylesheet" href="{{ (resources.FromString "theme/css/theme.css" $theme | fingerprint "md5").RelPermalink }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "site.css" "file" "static/site.css") }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-header.css" "file" "site-theme/ek-header.css") }}">
@@ -20,6 +20,7 @@
   {{- if eq .File.ContentBaseName "header" }}{{ partial "shared.html" "header.html" | safeHTML }}
   {{- else if eq .File.ContentBaseName "footer" }}{{ partial "shared.html" "footer.html" | safeHTML }}
   {{- else if eq .File.ContentBaseName "menu" }}<div class="ds-preview-pad ds-preview-menu">{{ replace .Params.example `<details class="ek-menu">` `<details class="ek-menu" open>` | safeHTML }}</div>
+  {{- else if .Params.markdown }}<div class="ds-preview-pad prose">{{ .Params.markdown | $.RenderString (dict "display" "block") }}</div>
   {{- else }}<div class="ds-preview-pad">{{ .Params.example | safeHTML }}</div>{{ end }}
 </body>
 </html>

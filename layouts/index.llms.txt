@@ -6,6 +6,7 @@ Rules for building a page that matches:
 
 - Use the CSS variables below for every colour and size. Do not write hex values.
 - Use the shared classes below. Do not make a new button, field or menu.
+- In an article, write callouts, code blocks, tables and tabs as the Markdown below, not as HTML.
 - Dark is the default theme; light comes from the same variable names.
 - Plain words in labels. A button says what it does.
 
@@ -24,5 +25,11 @@ Rules for building a page that matches:
 ```html
 {{ trim . "\n " }}
 ```
+{{- end }}
+{{- with .Params.markdown }}
+
+````markdown
+{{ trim . "\n " }}
+````
 {{- end }}
 {{- end }}

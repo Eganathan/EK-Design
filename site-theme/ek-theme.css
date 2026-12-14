@@ -663,6 +663,7 @@ h1,h2,h3,.brand { font-family:var(--ek-font-display); }
 @media (max-width:600px) { .ek-subnav { gap:18px;padding:12px 0; } .ek-subnav a { font-size:11px; } }
 
 /* @@components@@ */
+/* @@content@@ */
 /* 404 page and its game (shared/hugo/404.html, ek-404.js) */
 .ek-404 { display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:48px;align-items:center;padding:56px 0 72px; }
 .ek-404 h1 { margin:6px 0 0;font-size:var(--ek-fs-hero,clamp(2.4rem,5vw,3.45rem));font-weight:800;letter-spacing:-.04em;line-height:1.05; }

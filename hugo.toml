@@ -68,6 +68,23 @@ disableKinds = ["taxonomy", "term", "RSS"]
   source = "site-theme/ek-library.css"
   target = "static/theme/css/ek-library.css"
 
+# The article pieces, so this site shows the real ones.
+[[module.mounts]]
+  source = "site-theme/ek-render-blockquote.html"
+  target = "layouts/_default/_markup/render-blockquote.html"
+[[module.mounts]]
+  source = "site-theme/ek-render-codeblock.html"
+  target = "layouts/_default/_markup/render-codeblock.html"
+[[module.mounts]]
+  source = "site-theme/ek-render-table.html"
+  target = "layouts/_default/_markup/render-table.html"
+[[module.mounts]]
+  source = "site-theme/ek-tabs.html"
+  target = "layouts/shortcodes/tabs.html"
+[[module.mounts]]
+  source = "site-theme/ek-tab.html"
+  target = "layouts/shortcodes/tab.html"
+
 [outputFormats.SEARCH]
   mediaType = "application/json"
   baseName = "search"

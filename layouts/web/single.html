@@ -3,6 +3,7 @@
 <header class="ds-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
 <div class="ds-body">
   {{ with .Params.example }}<div class="ds-demo">{{ . | safeHTML }}</div>{{ end }}
+  {{ with .Params.markdown }}<div class="ds-demo prose">{{ . | $.RenderString (dict "display" "block") }}</div>{{ end }}
   {{ .Content }}
   {{ if ne .File.ContentBaseName "not-found" }}<h2>On a phone</h2>
   <div class="ds-phone"><iframe src="{{ (.OutputFormats.Get "preview").RelPermalink }}" title="{{ .Title }} at phone width" loading="lazy"></iframe></div>
@@ -14,6 +15,7 @@
       fit();
     });
   </script>{{ end }}
+  {{ with .Params.markdown }}<h2>Write this</h2><div class="ds-code"><button type="button" class="ek-btn ek-btn-sm" data-ek-copy="#ds-md" data-ek-done="Markdown copied">Copy</button><pre><code id="ds-md">{{ trim . "\n " }}</code></pre></div>{{ end }}
   {{ with .Params.example }}<h2>Markup</h2><div class="ds-code"><button type="button" class="ek-btn ek-btn-sm" data-ek-copy="#ds-html" data-ek-done="Markup copied">Copy</button><pre><code id="ds-html">{{ trim . "\n " }}</code></pre></div>{{ end }}
   {{ with .Params.css }}<h2>Styles</h2><p>These are the live rules from <code>site-theme/{{ $.Params.file }}</code>. Phone adjustments sit in that file’s <code>@media</code> blocks.</p><div class="ds-code"><pre><code>{{ partial "css-of.html" . }}</code></pre></div>{{ end }}
   <h2>Change it</h2>

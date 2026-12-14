@@ -1,19 +1,16 @@
 ---
-title: "Article pieces"
-description: "Contents list, code with a copy button, and tables that scroll."
+title: "Contents list and keys"
+description: "The list of headings beside an article, and keyboard keys written in text."
 weight: 8
 file: ek-theme.css
-css: '\.toc|\.copy-code|\.table-scroll'
+css: '\.toc|kbd'
 example: |
   <details class="toc" open><summary>On this page</summary><nav><ul><li><a href="#">Install</a></li><li><a href="#">Use</a></li></ul></nav></details>
-  <div class="prose">
-    <pre><code>npm run theme:sync</code></pre>
-    <table><thead><tr><th>Site</th><th>Address</th></tr></thead><tbody><tr><td>Tools</td><td>tools.eknath.dev</td></tr></tbody></table>
-  </div>
+  <p>Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search.</p>
 ---
 
 **Use it** in long reading pages.
 
-**How it works:** write plain Markdown. The shared script adds the Copy button to code and wraps tables so they scroll on a phone. On screens up to 900 px the contents list starts closed.
+**How it works:** the contents list comes from the headings. On screens up to 900 px it starts closed. For keys, write `<kbd>Ctrl</kbd>` in Markdown.
 
-**Keyboard and screen readers:** a scrolling table can be focused and is labelled.
+Code, tables, callouts and tabs have their own pages: [code blocks](/web/code-blocks/), [tables](/web/tables/), [callouts](/web/callouts/), [tabs](/web/tabs/).

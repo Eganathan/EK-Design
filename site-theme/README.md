@@ -75,6 +75,17 @@ The slim row of text links under the main header, taken from the Blog's menu (mu
 
 ## Components
 
+Article pieces are written in Markdown and built by render hooks and two shortcodes that the sync copies to Blog, QuickRef, Projects and Tools; their styles are `ek-content.css`, which the sync puts inside `ek-theme.css`. Edit them here, never in a site.
+
+| Piece | Write | Source |
+| --- | --- | --- |
+| Callout | `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`; words after it are the title; `-` starts folded | `ek-render-blockquote.html` |
+| Code block | a fenced block with its language; `{title="file.js"}` names it | `ek-render-codeblock.html` |
+| Table | an ordinary Markdown table | `ek-render-table.html` |
+| Tabs | the `tabs` shortcode holding `tab "Name"` shortcodes | `ek-tabs.html`, `ek-tab.html` |
+
+Each has a page with a live example under [design.eknath.dev/web](https://design.eknath.dev/web/).
+
 The article sites are static: articles and reference only. Interactive pieces (forms, charts, checklists, a guided journey, reports) live on the tools site, tools.eknath.dev (`sites/tools`, its own repo), which uses this shared theme.
 
 ## Site search

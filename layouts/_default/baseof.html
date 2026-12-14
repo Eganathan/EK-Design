@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-tokens.css" "file" "site-theme/ek-tokens.css") }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-library.css" "file" "site-theme/ek-library.css") }}">
   {{- /* The theme with the component kit put in at its marker, as the sync does for the other sites. */ -}}
-  {{- $theme := replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css") }}
+  {{- $theme := replace (replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css")) "/* @@content@@ */" (readFile "site-theme/ek-content.css") }}
   <link rel="stylesheet" href="{{ (resources.FromString "theme/css/theme.css" $theme | fingerprint "md5").RelPermalink }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "site.css" "file" "static/site.css") }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-header.css" "file" "site-theme/ek-header.css") }}">

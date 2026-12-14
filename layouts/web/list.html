@@ -9,6 +9,7 @@
   <div class="ds-item-head"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><a class="ek-btn ek-btn-sm" href="{{ .RelPermalink }}">Code</a></div>
   <p>{{ .Description }}</p>
   {{ with .Params.example }}<div class="ds-demo">{{ . | safeHTML }}</div>{{ end }}
+  {{ with .Params.markdown }}<div class="ds-demo prose">{{ . | $.RenderString (dict "display" "block") }}</div>{{ end }}
 </section>
 {{ end }}
 <script src="{{ partial "asset.html" (dict "url" "search.js" "file" "static/search.js") }}" defer></script>
