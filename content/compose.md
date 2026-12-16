@@ -58,12 +58,12 @@ The names are the ones in the code:
 
 `Steps`, `Fold`, `Wheel`, `SideDock`, `InkReveal`, `PairBars`, `ReorderColumn` and `PinnedHeader` are not in the gallery yet. You can see them at work in [the app](https://dhanika.eknath.dev/). The gallery also shows a few parts, such as `ListRow` and `Meter`, that still belong to Dhanika.
 
-## Use them in your app
+## The code
 
-For now you copy the [`components` folder](https://github.com/Eganathan/Dhanika-CMP/tree/master/components) into your project. It never mentions Dhanika. Your colours, corners and type go in through one `KitTheme`.
+You can read it in the [`components` folder](https://github.com/Eganathan/Dhanika-CMP/tree/master/components) of the app. It never mentions Dhanika: an app's colours, corners and type go in through one `KitTheme`.
 
-The source is under the [Apache License 2.0](https://github.com/Eganathan/Dhanika-CMP/blob/master/LICENSE): use it and change it, also in an app you sell, and keep the licence and the copyright notice.
+It is not open source. All rights are reserved, so please [ask first](https://github.com/Eganathan/Dhanika-CMP/issues) if you want to use any of it.
 
 ## What is next
 
-A page for each component, with its settings and code to copy, once a second app uses them and the names have settled.
+A page for each component, with its settings and examples, once a second app uses them and the names have settled.
