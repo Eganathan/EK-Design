@@ -23,6 +23,8 @@ example: |
 
 **Do not use it** when people must know each name to choose: a touch screen has no hover, so there the logos stand alone. Use the version with visible names instead.
 
+**Logos:** take them from the shared set on the [icons page](/icons/).
+
 **How to build it:** each logo is a link with an `svg` in one colour and the name in a `span`. Put the name in a `b` instead to keep it in view, and the `span` can then say why it is there. Leave about 40 px of room above the row for the names.
 
 **Keyboard and screen readers:** the name also appears on keyboard focus, and a screen reader always reads it, because it is real text.

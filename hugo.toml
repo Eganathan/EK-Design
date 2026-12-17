@@ -68,6 +68,11 @@ disableKinds = ["taxonomy", "term", "RSS"]
   source = "site-theme/ek-library.css"
   target = "static/theme/css/ek-library.css"
 
+# The icon set, read as data here and on every site.
+[[module.mounts]]
+  source = "site-theme/ek-icons.json"
+  target = "data/ek-icons.json"
+
 # The article pieces, so this site shows the real ones.
 [[module.mounts]]
   source = "site-theme/ek-render-blockquote.html"

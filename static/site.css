@@ -45,3 +45,10 @@ html:has(> .ds-preview),.ds-preview { margin:0;min-height:0;background:var(--ek-
 .ds-preview::before,.ds-preview::after { display:none; }
 .ds-preview-menu { min-height:230px; }
 .ds-body p + .ek-tool { margin-top:14px; }
+/* Icons page. */
+.ds-marks h2 { margin:var(--ek-space-6) 0 var(--ek-space-3);font-size:var(--ek-fs-h2); }
+.ds-marks ul { display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--ek-space-3);margin:0;padding:0;list-style:none; }
+.ds-marks li { display:grid;justify-items:start;gap:var(--ek-space-1);padding:var(--ek-space-4);border:1px solid var(--ek-border);border-radius:var(--ek-radius-card);background:var(--ek-panel); }
+.ds-marks li > :is(svg,img) { width:32px;height:32px;margin-bottom:var(--ek-space-2); }
+.ds-marks code { color:var(--ek-muted);font-size:var(--ek-fs-small); }
+.ds-marks .ek-btns { margin-top:var(--ek-space-2); }

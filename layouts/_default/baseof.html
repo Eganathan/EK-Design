@@ -24,7 +24,7 @@
   <main id="main" class="shell">
     {{- $page := . }}
     {{- $items := slice }}
-    {{- range slice (dict "title" "Foundations" "url" "/foundations/") (dict "title" "Web components" "url" "/web/") (dict "title" "Compose components" "url" "/compose/") (dict "title" "Brand" "url" "/brand/") (dict "title" "For agents" "url" "/agents/") }}
+    {{- range slice (dict "title" "Foundations" "url" "/foundations/") (dict "title" "Web components" "url" "/web/") (dict "title" "Compose components" "url" "/compose/") (dict "title" "Icons" "url" "/icons/") (dict "title" "Brand" "url" "/brand/") (dict "title" "For agents" "url" "/agents/") }}
       {{- $items = $items | append (dict "title" .title "href" (.url | relURL) "current" (hasPrefix $page.RelPermalink .url)) }}
     {{- end }}
     {{ partial "ek-subnav.html" (dict "label" "Design" "items" ($items | append (dict "title" "Source" "href" "https://github.com/Eganathan/EK-Design" "external" true))) }}

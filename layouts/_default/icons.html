@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $set := (index site.Data "ek-icons").icons }}
+<header class="ds-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+{{- range slice "Languages" "Apps" "Backend and hosting" "Websites and code" "AI" "Others" }}
+{{- $group := . }}
+<section class="ds-marks">
+  <h2>{{ . }}</h2>
+  <ul>
+    {{- range $id, $icon := $set }}{{ if eq $icon.group $group }}
+    {{- $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="%s"/></svg>` $icon.path }}
+    {{- $file := resources.FromString (printf "icons/%s.svg" $id) $svg }}
+    <li>{{ $svg | safeHTML }}<strong>{{ $icon.name }}</strong><code>{{ $id }}</code>
+      <span class="ek-btns"><button type="button" class="ek-btn ek-btn-sm" data-ek-copy="{{ $svg }}" data-ek-done="{{ $icon.name }} icon copied" aria-label="Copy the {{ $icon.name }} icon">Copy</button><a class="ek-btn ek-btn-sm" href="{{ $file.RelPermalink }}" download aria-label="Download the {{ $icon.name }} icon">SVG</a></span></li>
+    {{- end }}{{ end }}
+  </ul>
+</section>
+{{- end }}
+<section class="ds-marks">
+  <h2>My own</h2>
+  <ul>
+    {{- range slice (dict "id" "keel" "name" "Keel") (dict "id" "dhanika" "name" "Dhanika") }}
+    {{- $svg := readFile (printf "site-theme/marks/%s.svg" .id) }}
+    <li><img src="{{ printf "theme/marks/%s.svg" .id | relURL }}" alt=""><strong>{{ .name }}</strong><code>{{ .id }}.svg</code>
+      <span class="ek-btns"><button type="button" class="ek-btn ek-btn-sm" data-ek-copy="{{ $svg }}" data-ek-done="{{ .name }} logo copied" aria-label="Copy the {{ .name }} logo">Copy</button><a class="ek-btn ek-btn-sm" href="{{ printf "theme/marks/%s.svg" .id | relURL }}" download aria-label="Download the {{ .name }} logo">SVG</a></span></li>
+    {{- end }}
+  </ul>
+</section>
+<div class="ds-body">{{ .Content }}</div>
+{{ end }}
