@@ -6,7 +6,7 @@ description: "Buttons, fields, charts and more for apps on Android, iOS, desktop
 These are for apps, while the [web components](/web/) are for the eknath.dev sites. They are written once in Kotlin with Compose Multiplatform, which draws the same screens on every platform, and they don't use Material.
 
 > [!NOTE]
-> **Early.** They were made for [Dhanika CMP](https://projects.eknath.dev/projects/dhanika-cmp/) and only that app uses them so far. Names and settings still change, and there is no package to install yet.
+> **Early.** They were made for [Dhanika CMP](https://projects.eknath.dev/dhanika-cmp/) and only that app uses them so far. Names and settings still change, and there is no package to install yet.
 
 ## Try them
 
