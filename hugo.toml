@@ -59,6 +59,9 @@ disableKinds = ["taxonomy", "term", "RSS"]
   source = "site-theme/ek-tokens.css"
   target = "static/theme/css/ek-tokens.css"
 [[module.mounts]]
+  source = "site-theme/ek-product.css"
+  target = "static/theme/css/ek-product.css"
+[[module.mounts]]
   source = "site-theme/ek-theme.css"
   target = "static/theme/css/ek-theme.css"
 [[module.mounts]]

@@ -10,6 +10,7 @@
   <script src="{{ partial "asset.html" (dict "url" "theme/ek-theme-preference.js" "file" "site-theme/ek-theme-preference.js") }}"></script>
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-tokens.css" "file" "site-theme/ek-tokens.css") }}">
   <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-library.css" "file" "site-theme/ek-library.css") }}">
+  <link rel="stylesheet" href="{{ partial "asset.html" (dict "url" "theme/css/ek-product.css" "file" "site-theme/ek-product.css") }}">
   {{- /* The theme with the component kit put in at its marker, as the sync does for the other sites. */ -}}
   {{- $theme := replace (replace (readFile "site-theme/ek-theme.css") "/* @@components@@ */" (readFile "site-theme/ek-components.css")) "/* @@content@@ */" (readFile "site-theme/ek-content.css") }}
   <link rel="stylesheet" href="{{ (resources.FromString "theme/css/theme.css" $theme | fingerprint "md5").RelPermalink }}">

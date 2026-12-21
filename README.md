@@ -6,7 +6,7 @@ The site reads the files below where they are, so what it shows is what the site
 
 | Folder | Holds |
 | --- | --- |
-| `site-theme/` | tokens, theme CSS and scripts, header, footer and other shared parts, icons and fonts |
+| `site-theme/` | tokens, theme CSS and scripts, header, footer and other shared parts, the product page pieces (`ek-product.css`), icons and fonts |
 | `brand/` | profile data used by the sites, and the share-card template |
 | `hugo/` | the RSS, recent-content and robots templates |
 
